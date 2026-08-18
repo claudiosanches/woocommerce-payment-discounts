@@ -131,6 +131,19 @@ class WC_Payment_Discounts {
 register_activation_hook( __FILE__, array( 'WC_Payment_Discounts', 'activate' ) );
 
 /**
+ * Declare compatibility with HPOS and the cart/checkout blocks.
+ */
+add_action(
+	'before_woocommerce_init',
+	function () {
+		if ( class_exists( '\\Automattic\\WooCommerce\\Utilities\\FeaturesUtil' ) ) {
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'custom_order_tables', __FILE__, true );
+			\Automattic\WooCommerce\Utilities\FeaturesUtil::declare_compatibility( 'cart_checkout_blocks', __FILE__, true );
+		}
+	}
+);
+
+/**
  * Initialize the plugin actions.
  */
 add_action( 'plugins_loaded', array( 'WC_Payment_Discounts', 'get_instance' ) );
